@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEON — Léon et Mathilda</title>
+<meta name="description" content="비 젖은 골목의 프레리도그와 아기 고양이 — 60초 단편 《LEON》. AI 풀사이클 제작: GPT 이미지 2 · Seedance 2.5 · Suno">
+<meta property="og:title" content="LEON — Léon et Mathilda">
+<meta property="og:description" content="아무도 우릴 안 원해서, 우리가 서로를 골랐지. 비 젖은 골목의 프레리도그와 아기 고양이 이야기.">
+<meta property="og:image" content="images/cut-13.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c1014; --bg2:#12181f; --card:#161e27; --line:#26313d;
+    --txt:#e6ecf2; --dim:#8fa0b0; --teal:#5f8a96; --amber:#e8b44a; --amber-soft:#f0cd8a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--txt); font-family:"Noto Sans KR",sans-serif; font-weight:300; line-height:1.75; overflow-x:hidden;}
+  h1,h2,h3{font-family:"Noto Serif KR",serif;}
+  img{max-width:100%; display:block;}
+  a{color:var(--amber); text-decoration:none;}
+
+  /* nav */
+  nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; justify-content:space-between; align-items:center;
+      padding:14px 24px; background:rgba(12,16,20,.82); backdrop-filter:blur(10px); border-bottom:1px solid rgba(38,49,61,.6);}
+  nav .logo{font-family:"Noto Serif KR",serif; font-weight:700; letter-spacing:.35em; font-size:15px; color:var(--txt);}
+  nav .logo span{color:var(--amber);}
+  nav ul{display:flex; gap:22px; list-style:none;}
+  nav ul a{color:var(--dim); font-size:13.5px; transition:color .2s;}
+  nav ul a:hover{color:var(--amber);}
+  @media(max-width:640px){ nav ul{gap:14px;} nav ul a{font-size:12px;} nav{padding:12px 14px;} }
+
+  /* hero */
+  .hero{position:relative; min-height:100svh; display:flex; align-items:center; justify-content:center; text-align:center;
+        background:linear-gradient(rgba(12,16,20,.55),rgba(12,16,20,.35) 55%,var(--bg)), url("images/cut-13.jpg") center 30%/cover no-repeat;}
+  .hero-inner{padding:110px 20px 70px; max-width:760px;}
+  .hero .kicker{letter-spacing:.5em; font-size:12px; color:var(--amber-soft); text-transform:uppercase; margin-bottom:18px;}
+  .hero h1{font-size:clamp(52px,11vw,104px); font-weight:700; letter-spacing:.18em; text-shadow:0 4px 30px rgba(0,0,0,.6);}
+  .hero .sub{font-family:"Noto Serif KR",serif; font-size:clamp(17px,3vw,22px); color:var(--amber-soft); margin-top:6px; letter-spacing:.12em;}
+  .hero p.tag{margin:26px auto 0; max-width:520px; color:#d5dde5; font-size:15px; text-shadow:0 2px 12px rgba(0,0,0,.7);}
+  .hero .cta{display:inline-block; margin-top:34px; padding:13px 34px; border:1px solid var(--amber); border-radius:999px;
+             color:var(--amber); font-size:14px; letter-spacing:.15em; transition:.25s;}
+  .hero .cta:hover{background:var(--amber); color:#1a1408;}
+  .hero .scroll{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); color:var(--dim); font-size:11px; letter-spacing:.3em;}
+
+  section{padding:90px 20px;}
+  .wrap{max-width:1020px; margin:0 auto;}
+  .sec-head{text-align:center; margin-bottom:52px;}
+  .sec-head .en{letter-spacing:.4em; font-size:11px; color:var(--teal); text-transform:uppercase;}
+  .sec-head h2{font-size:clamp(26px,4.5vw,36px); font-weight:600; margin-top:10px;}
+  .sec-head .desc{color:var(--dim); font-size:14px; margin-top:12px;}
+
+  /* video */
+  #film{background:var(--bg2);}
+  .player{max-width:400px; margin:0 auto; aspect-ratio:9/16; border-radius:18px; overflow:hidden;
+          border:1px solid var(--line); box-shadow:0 24px 70px rgba(0,0,0,.55);}
+  .player iframe{width:100%; height:100%; border:0;}
+  .film-meta{text-align:center; color:var(--dim); font-size:12.5px; margin-top:18px; letter-spacing:.06em;}
+
+  /* story */
+  .beats{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px;}
+  .beat{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; transition:transform .25s;}
+  .beat:hover{transform:translateY(-4px);}
+  .beat img{aspect-ratio:9/13; object-fit:cover; width:100%;}
+  .beat .b-body{padding:16px 16px 20px;}
+  .beat .b-no{font-size:11px; letter-spacing:.3em; color:var(--amber);}
+  .beat h3{font-size:17px; margin:6px 0 8px; font-weight:600;}
+  .beat p{font-size:13px; color:var(--dim);}
+
+  /* characters */
+  #characters{background:var(--bg2);}
+  .chars{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px;}
+  .char{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  .char img{aspect-ratio:4/3; object-fit:cover; object-position:center 22%; width:100%;}
+  .char .c-body{padding:18px;}
+  .char .c-role{font-size:11px; letter-spacing:.25em; color:var(--teal);}
+  .char h3{font-size:19px; margin:6px 0 4px;}
+  .char .c-fr{font-size:12.5px; color:var(--amber-soft); font-style:italic; margin-bottom:10px;}
+  .char p{font-size:13.5px; color:var(--dim);}
+  .char.shadow-card{display:flex; flex-direction:column; justify-content:center; background:
+      linear-gradient(160deg,#0e1319,#151d26); text-align:center; padding:34px 20px; min-height:260px;}
+  .char.shadow-card .wing{font-size:40px; opacity:.85;}
+
+  /* lyrics */
+  .lyrics-box{max-width:660px; margin:0 auto;}
+  .l-sec{margin-bottom:34px;}
+  .l-sec .l-tag{font-size:11px; letter-spacing:.3em; color:var(--teal); text-transform:uppercase; margin-bottom:10px;}
+  .l-line{margin-bottom:14px;}
+  .l-line .orig{font-family:"Noto Serif KR",serif; font-size:16.5px; color:var(--txt);}
+  .l-line .kr{font-size:13px; color:var(--dim); margin-top:2px;}
+  .l-note{text-align:center; color:var(--dim); font-size:12.5px; margin-top:30px; border-top:1px solid var(--line); padding-top:22px;}
+
+  /* gallery */
+  #gallery{background:var(--bg2);}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+  .grid figure{position:relative; border-radius:10px; overflow:hidden; cursor:pointer; border:1px solid var(--line);}
+  .grid img{aspect-ratio:9/16; object-fit:cover; width:100%; transition:transform .3s;}
+  .grid figure:hover img{transform:scale(1.05);}
+  .grid figcaption{position:absolute; left:0; right:0; bottom:0; padding:18px 10px 8px; font-size:10.5px; color:#dfe6ec;
+      background:linear-gradient(transparent,rgba(0,0,0,.75)); letter-spacing:.05em;}
+  /* lightbox */
+  .lb{position:fixed; inset:0; z-index:90; background:rgba(8,11,14,.94); display:none; align-items:center; justify-content:center; flex-direction:column; padding:24px;}
+  .lb.open{display:flex;}
+  .lb img{max-height:82vh; max-width:92vw; border-radius:12px;}
+  .lb .lb-cap{color:var(--dim); font-size:13px; margin-top:14px;}
+  .lb .lb-x{position:absolute; top:18px; right:22px; font-size:26px; color:#fff; cursor:pointer; background:none; border:none;}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px;}
+  .a-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px;}
+  .a-card h3{font-size:15px; color:var(--amber-soft); margin-bottom:12px; letter-spacing:.08em;}
+  .a-card ul{list-style:none;}
+  .a-card li{font-size:13.5px; color:var(--dim); padding:5px 0; border-bottom:1px dashed rgba(38,49,61,.5);}
+  .a-card li:last-child{border-bottom:0;}
+  .a-card li b{color:var(--txt); font-weight:500;}
+
+  /* share / footer */
+  .share{text-align:center; margin-top:56px;}
+  .share button{padding:12px 30px; border-radius:999px; border:1px solid var(--line); background:var(--card);
+      color:var(--txt); font-size:13.5px; cursor:pointer; letter-spacing:.08em; transition:.25s; font-family:inherit;}
+  .share button:hover{border-color:var(--amber); color:var(--amber);}
+  footer{padding:44px 20px 60px; text-align:center; color:#5c6b79; font-size:12px; border-top:1px solid var(--line);}
+  footer .quote{font-family:"Noto Serif KR",serif; color:var(--dim); font-size:14px; margin-bottom:14px;}
+
+  /* reveal */
+  .rv{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease;}
+  .rv.in{opacity:1; transform:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">L E <span>O</span> N</div>
+  <ul>
+    <li><a href="#film">본편</a></li>
+    <li><a href="#story">스토리</a></li>
+    <li><a href="#characters">캐릭터</a></li>
+    <li><a href="#lyrics">가사</a></li>
+    <li><a href="#gallery">갤러리</a></li>
+    <li><a href="#about">제작기</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">A Rainy Alley Film</div>
+    <h1>LEON</h1>
+    <div class="sub">Léon et Mathilda — 레옹과 마틸다</div>
+    <p class="tag">비 젖은 골목, 코트 입은 프레리도그가 종이상자 속에서 겁먹은 검은 아기 고양이를 발견한다.<br>
+    아무도 그들을 원하지 않아서 — 그들은 서로를 골랐다.</p>
+    <a class="cta" href="#film">▶ &nbsp;본편 감상하기</a>
+  </div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<section id="film">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <div class="en">The Film</div>
+      <h2>본편</h2>
+      <p class="desc">YouTube Shorts · 9:16 · 사운드를 켜고 감상하세요 🎵</p>
+    </div>
+    <div class="player">
+      <iframe src="https://www.youtube.com/embed/Hf4l4vl8LDE" title="LEON — Léon et Mathilda"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen></iframe>
+    </div>
+    <p class="film-meta">주제곡 「Léon et Mathilda」 · 대사 없음 — 빗소리와 노래가 이야기를 대신합니다<br>
+    영상이 보이지 않으면 → <a href="https://youtube.com/shorts/Hf4l4vl8LDE" target="_blank" rel="noopener">YouTube에서 바로 보기</a></p>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <div class="en">Story · 4 Beats</div>
+      <h2>비가 그칠 때까지</h2>
+      <p class="desc">픽스 = 평화 · 핸드헬드 = 위협 · 달리 = 관계의 변화, 카메라가 감정을 연기하는 60초</p>
+    </div>
+    <div class="beats">
+      <article class="beat">
+        <img src="images/cut-04.jpg" alt="상자 속의 마틸다" loading="lazy">
+        <div class="b-body">
+          <div class="b-no">BEAT 01 · 만남</div>
+          <h3>젖은 상자 속 작은 그림자</h3>
+          <p>맹금류의 그림자가 골목을 훑고 지나간 아침, 홀로 걷던 레옹은 찢어진 종이상자 안에서 떨고 있는 마틸다를 발견한다.</p>
+        </div>
+      </article>
+      <article class="beat">
+        <img src="images/cut-07-c.jpg" alt="차양 아래의 두 사람" loading="lazy">
+        <div class="b-body">
+          <div class="b-no">BEAT 02 · 일상</div>
+          <h3>치즈 한 조각의 온기</h3>
+          <p>먹이를 나누고, 곁에서 졸고, 차양 아래서 함께 비를 바라보는 짧은 나날. 이 작품에서 유일하게 아무 일도 일어나지 않는, 그래서 가장 소중한 시간.</p>
+        </div>
+      </article>
+      <article class="beat">
+        <img src="images/cut-11.jpg" alt="다시 막아서는 레옹" loading="lazy">
+        <div class="b-body">
+          <div class="b-no">BEAT 03 · 시련</div>
+          <h3>오늘은 안 돼, 내 앞에선</h3>
+          <p>동족의 비난도, 길고양이들의 회유도 둘을 갈라놓지 못했다. 하늘의 그림자가 다시 드리울 때, 레옹은 한 번 더 몸으로 막아선다.</p>
+        </div>
+      </article>
+      <article class="beat">
+        <img src="images/cut-13.jpg" alt="노을 언덕의 실루엣" loading="lazy">
+        <div class="b-body">
+          <div class="b-no">BEAT 04 · 노을</div>
+          <h3>비가 그친 언덕에서</h3>
+          <p>서로 다른 두 실루엣이 앰버 노을 속에 하나로 겹친다. 세상이 지어주지 않은 이름 둘 — 그게 가족이지. 아니면 치즈거나.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="characters">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <div class="en">Characters</div>
+      <h2>골목의 주민들</h2>
+    </div>
+    <div class="chars">
+      <article class="char">
+        <img src="images/cut-02.jpg" alt="레옹" loading="lazy">
+        <div class="c-body">
+          <div class="c-role">주연 · 보호자</div>
+          <h3>레옹 Léon</h3>
+          <div class="c-fr">« Je suis là. » — 나 여기 있어</div>
+          <p>검은 울 코트, 비니, 둥근 선글라스의 30cm 프레리도그. 과묵하고 서툴지만, 지켜야 할 것이 생기면 하늘의 천적 앞에서도 물러서지 않는다.</p>
+        </div>
+      </article>
+      <article class="char">
+        <img src="images/cut-04.jpg" alt="마틸다" loading="lazy">
+        <div class="c-body">
+          <div class="c-role">주연 · 작은 그림자</div>
+          <h3>마틸다 Mathilda</h3>
+          <div class="c-fr">« Ne pleure pas. » — 울지 마</div>
+          <p>검은 보브컷의 아기 고양이. 올리브 봄버 재킷과 골드링 초커. 겁이 많지만, 조용히 믿는 법을 안다. 레옹의 네 발자국을 한 발씩 따라 걷는다.</p>
+        </div>
+      </article>
+      <article class="char">
+        <img src="images/prairie-crowd.jpg" alt="프레리도그 무리" loading="lazy">
+        <div class="c-body">
+          <div class="c-role">조연 · 동족</div>
+          <h3>프레리도그 무리</h3>
+          <div class="c-fr">« 고양이를 키운다고?! »</div>
+          <p>같은 조끼, 다른 얼굴들. 레옹의 선택을 이해하지 못하고 수군대지만, 끝내 그를 막지는 못한다.</p>
+        </div>
+      </article>
+      <article class="char">
+        <img src="images/stray-cats.jpg" alt="길고양이들" loading="lazy">
+        <div class="c-body">
+          <div class="c-role">조연 · 회유자</div>
+          <h3>길고양이들</h3>
+          <div class="c-fr">« 우리와 가는 게 낫지 않아? »</div>
+          <p>낡은 후디의 뒷골목 무리. 마틸다에게 손을 내밀지만, 마틸다는 레옹 쪽으로 몸을 기울인다.</p>
+        </div>
+      </article>
+      <article class="char shadow-card">
+        <div>
+          <div class="wing">🦅</div>
+          <div class="c-role" style="margin-top:10px">적 · 하늘의 그림자</div>
+          <h3>맹금류</h3>
+          <div class="c-fr">No bird body is visible.</div>
+          <p style="margin-top:8px">끝까지 몸을 드러내지 않는다. 그림자와 날갯소리만으로 존재하는, 골목 위의 공포.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="lyrics">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <div class="en">Theme Song</div>
+      <h2>「 Léon et Mathilda 」</h2>
+      <p class="desc">영어로 이야기하고, 프랑스어로 노래하는 — 레옹이 마틸다에게 부르는 노래</p>
+    </div>
+    <div class="lyrics-box">
+      <div class="l-sec">
+        <div class="l-tag">Pre-Chorus</div>
+        <div class="l-line"><div class="orig">Mathilda, ne pleure pas — j'ai un snack dans mon manteau.</div><div class="kr">마틸다, 울지 마 — 코트 속에 간식 있어.</div></div>
+      </div>
+      <div class="l-sec">
+        <div class="l-tag">Chorus</div>
+        <div class="l-line"><div class="orig">Je suis là, Mathilda, un manteau, deux cœurs, et beaucoup de fromage.</div><div class="kr">나 여기 있어, 마틸다 — 코트 하나, 두 심장, 그리고 치즈 잔뜩.</div></div>
+        <div class="l-line"><div class="orig">Que le ciel gris s'effondre, tant pis — j'ai survécu à pire que la pluie : un mardi.</div><div class="kr">잿빛 하늘이 무너지든 말든 — 비보다 더한 것도 버텼거든, 화요일을.</div></div>
+        <div class="l-line"><div class="orig">Léon et Mathilda, deux idiots sous un carton mouillé,</div><div class="kr">레옹과 마틸다, 젖은 종이상자 밑 바보 둘,</div></div>
+        <div class="l-line"><div class="orig">personne ne nous voulait, alors on s'est gardés — et voilà, c'est la famille. Ou la fatigue.</div><div class="kr">아무도 우릴 원하지 않아서, 우리가 서로를 거뒀지 — 그게 가족이지. 아니면 그냥 피곤한 거고.</div></div>
+      </div>
+      <div class="l-sec">
+        <div class="l-tag">Hook</div>
+        <div class="l-line"><div class="orig">Léon — Mathilda, oh-oh — un manteau, deux cœurs, on y va.</div><div class="kr">레옹 — 마틸다, 오-오 — 코트 하나, 두 심장, 자 가자.</div></div>
+        <div class="l-line"><div class="orig">Léon — Mathilda, oh-oh — Léon et Mathilda, et voilà.</div><div class="kr">레옹 — 마틸다, 오-오 — 레옹과 마틸다, 그게 다야.</div></div>
+      </div>
+      <div class="l-sec">
+        <div class="l-tag">Verse</div>
+        <div class="l-line"><div class="orig">I share half a cracker like I'm hosting a gala, you follow me home — cool, now I've got a stalker.</div><div class="kr">크래커 반쪽을 나눠, 무슨 갈라 파티 주최하듯 — 넌 날 따라와, 좋아, 이제 스토커가 생겼네.</div></div>
+        <div class="l-line"><div class="orig">My cousins all judge me, "you're raising a cat?!" Yeah, I co-parent now. Imagine that.</div><div class="kr">사촌들은 다 수군대 — "고양이를 키운다고?!" 응, 나 이제 공동 육아 해. 상상이 가?</div></div>
+      </div>
+      <div class="l-sec">
+        <div class="l-tag">Bridge</div>
+        <div class="l-line"><div class="orig">Oh no. A hawk. A literal hawk. From the sky. I'm a snack with a coat, but I'm not gonna die.</div><div class="kr">어 잠깐. 매다. 진짜 매. 하늘에서. 난 코트 입은 간식이지만, 죽진 않을 거야.</div></div>
+        <div class="l-line"><div class="orig">Pas aujourd'hui, pas toi, pas devant moi — (je suis très occupé, reviens un autre jour).</div><div class="kr">오늘은 안 돼, 넌 안 돼, 내 앞에선 — (나 지금 바쁘거든, 다음에 다시 와).</div></div>
+      </div>
+      <div class="l-sec">
+        <div class="l-tag">Final Chorus</div>
+        <div class="l-line"><div class="orig">Je suis là, Mathilda, on a survécu — surtout grâce au fromage.</div><div class="kr">나 여기 있어, 마틸다, 우린 살아남았어 — 무엇보다 치즈 덕분에.</div></div>
+        <div class="l-line"><div class="orig">De l'or dans les nuages, on l'a fait — dors sur mon épaule, je monte la garde (et je ronfle un peu).</div><div class="kr">구름엔 금빛, 우리 해냈어 — 내 어깨에 기대 자, 내가 지킬게 (좀 코 골지만).</div></div>
+        <div class="l-line"><div class="orig">personne ne nous voulait, alors on s'est gardés — Léon et Mathilda, deux légendes d'une ruelle mouillée.</div><div class="kr">아무도 우릴 원하지 않아서, 우리가 서로를 거뒀지 — 레옹과 마틸다, 젖은 뒷골목의 전설 둘.</div></div>
+        <div class="l-line"><div class="orig">Et voilà — c'est ça, la famille. Ou le fromage.</div><div class="kr">그게 바로 가족이지. 아니면 치즈거나.</div></div>
+      </div>
+      <div class="l-sec">
+        <div class="l-tag">Outro</div>
+        <div class="l-line"><div class="orig">(hum) Léon… Mathilda… et le fromage… la pluie s'en va…</div><div class="kr">(허밍) 레옹… 마틸다… 그리고 치즈… 비가 그쳐가…</div></div>
+      </div>
+      <p class="l-note">진지한 발라드 위에 얹은 능청스러운 가사 — 화면은 울고, 노래는 웃습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <div class="en">Gallery · 16 Keyframes</div>
+      <h2>키프레임 갤러리</h2>
+      <p class="desc">이미지를 누르면 크게 볼 수 있습니다</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <div class="en">Behind the Scenes</div>
+      <h2>제작기</h2>
+      <p class="desc">기획부터 완성까지 — AI 풀사이클 파이프라인</p>
+    </div>
+    <div class="about-grid">
+      <div class="a-card">
+        <h3>🎬 작품 정보</h3>
+        <ul>
+          <li><b>《LEON》</b> — 뤼크 베송 《레옹》 오마주</li>
+          <li>형식 · <b>9:16 세로 숏폼</b> (YouTube Shorts)</li>
+          <li>콘티 · <b>14컷</b> 프롬프트 내장 콘티 v3.1</li>
+          <li>대사 없음 — <b>SFX와 주제곡</b>이 서사를 이끎</li>
+        </ul>
+      </div>
+      <div class="a-card">
+        <h3>⚙️ AI 파이프라인</h3>
+        <ul>
+          <li>키프레임 이미지 · <b>GPT 이미지 2</b> (16장, 레퍼런스 기반)</li>
+          <li>영상 · <b>Seedance 2.5</b>로 15초 클립을 러프하게 만들고, 사이사이를 <b>확장(Extend) 기능</b>으로 중간 클립을 더 생성해 이어붙인 습작</li>
+          <li>주제곡 · <b>Suno</b> — 원작이 프랑스 영화임을 고려한 <b>영어·프랑스어 혼성곡</b></li>
+          <li>편집·이중 자막(원어+한글) · 후반 작업으로 완성</li>
+        </ul>
+      </div>
+      <div class="a-card">
+        <h3>📐 연출 설계</h3>
+        <ul>
+          <li>무빙 문법 · <b>픽스=평화 / 핸드헬드=위협 / 달리=관계</b></li>
+          <li>연속성 축 · 레옹 왼쪽 / 마틸다 오른쪽 / 위협 좌상단</li>
+          <li>렌즈 곡선 · 35mm 고독 → 85mm 밀착 → 100mm 매크로 절정</li>
+          <li>세계관 · 의상 입은 동물들, 맹금류는 그림자로만</li>
+        </ul>
+      </div>
+    </div>
+    <div class="share">
+      <button id="shareBtn">🔗 &nbsp;링크 복사하기</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="quote">« Personne ne nous voulait, alors on s'est gardés. »<br>아무도 우릴 원하지 않아서, 우리가 서로를 거뒀지.</p>
+  <p>《LEON》 — Léon et Mathilda &nbsp;·&nbsp; Directed by Ji Soo &nbsp;·&nbsp; © 2026</p>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="lb-x" id="lbX">✕</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<script>
+  // 갤러리
+  const cuts = [
+    ["cut-01","CUT 01 · 그림자 급습"],["cut-02","CUT 02 · 보호 포즈"],["cut-03","CUT 03 · 골목의 고독"],
+    ["cut-04","CUT 04 · 마틸다 발견"],["cut-05","CUT 05 · 따라오는 걸음"],["cut-06","CUT 06 · 먹이 인서트"],
+    ["cut-07-a","CUT 07A · 함께 먹는다"],["cut-07-b","CUT 07B · 곁에서 쉰다"],["cut-07-c","CUT 07C · 비를 바라본다"],
+    ["cut-08","CUT 08 · 동족의 압박"],["cut-09","CUT 09 · 길고양이의 회유"],["cut-10","CUT 10 · 레옹의 눈"],
+    ["cut-11","CUT 11 · 다시 막아선다"],["cut-12","CUT 12 · 위협의 퇴각"],["cut-13","CUT 13 · 노을 실루엣"],
+    ["cut-14","CUT 14 · 둘이 함께"]
+  ];
+  const grid = document.getElementById("grid");
+  cuts.forEach(([f,cap])=>{
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<img src="images/${f}.jpg" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption>`;
+    fig.addEventListener("click",()=>{
+      document.getElementById("lbImg").src = `images/${f}.jpg`;
+      document.getElementById("lbCap").textContent = cap;
+      document.getElementById("lb").classList.add("open");
+    });
+    grid.appendChild(fig);
+  });
+  const lb = document.getElementById("lb");
+  document.getElementById("lbX").addEventListener("click",()=>lb.classList.remove("open"));
+  lb.addEventListener("click",e=>{ if(e.target===lb) lb.classList.remove("open"); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") lb.classList.remove("open"); });
+
+  // 링크 복사
+  document.getElementById("shareBtn").addEventListener("click", async function(){
+    try{ await navigator.clipboard.writeText(location.href); }
+    catch(e){ const t=document.createElement("textarea"); t.value=location.href; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    this.textContent = "✅ 복사됐습니다!";
+    setTimeout(()=>{ this.innerHTML = "🔗 &nbsp;링크 복사하기"; },1600);
+  });
+
+  // 스크롤 리빌
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.08});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
